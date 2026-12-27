@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anh Xin Lỗi Em ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9aaf, #ffc3d5, #ffe1ec);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    width: 90%;
+    max-width: 430px;
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px #d94b7560;
+    position: relative;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    color: #ff477e;
+    margin: 15px 0;
+    font-size: 27px;
+}
+
+.message {
+    color: #666;
+    line-height: 1.8;
+    margin: 20px 0;
+    font-size: 15px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yes {
+    background: #ff477e;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.12);
+    background: #f52b68;
+}
+
+#no {
+    background: #ddd;
+    color: #555;
+}
+
+#result {
+    display: none;
+    color: #ff477e;
+    margin-top: 25px;
+    line-height: 1.8;
+    font-weight: bold;
+}
+
+#troll {
+    color: #ff477e;
+    margin-top: 15px;
+    min-height: 25px;
+    font-size: 14px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+    <div class="heart">❤️</div>
+
+    <h1>Anh Xin Lỗi Em!</h1>
+
+    <div class="message">
+        Anh biết anh đã có những lúc khiến em buồn,
+        thất vọng và tổn thương.<br><br>
+
+        Anh không mong em quên hết những chuyện đã qua,
+        chỉ mong em cho anh một cơ hội để sửa sai.<br><br>
+
+        Anh vẫn còn thương em rất nhiều...
+        <br><br>
+
+        <b>Em có đồng ý cho anh một cơ hội quay lại không? 🥺</b>
+    </div>
+
+    <div class="buttons">
+        <button id="yes" onclick="accept()">
+            ĐỒNG Ý ❤️
+        </button>
+
+        <button id="no" onclick="reject()">
+            KHÔNG ĐỒNG Ý 💔
+        </button>
+    </div>
+
+    <div id="troll"></div>
+    <div id="result"></div>
+
+</div>
+
+<script>
+let count = 0;
+
+const trollMessages = [
+    "Ơ kìa, em suy nghĩ lại đi mà 🥺",
+    "Nút này bị lag rồi, thử lại xem :)))",
+    "Trái tim anh vừa nhận sát thương chí mạng 💔",
+    "Thông báo: Anh vẫn đang chờ câu trả lời ❤️",
+    "Em nhẫn tâm thế, anh buồn 5 giây đó 😭",
+    "Thôi anh xin em một cơ hội cuối cùng nhé..."
+];
+
+const noButton = document.getElementById("no");
+
+function reject() {
+    count++;
+
+    document.getElementById("troll").innerText =
+        trollMessages[(count - 1) % trollMessages.length];
+
+    if (count >= 3) {
+        noButton.innerText = "ĐỂ EM SUY NGHĨ 🤔";
+    }
+
+    if (count >= 6) {
+        document.getElementById("troll").innerText =
+            "Anh sẽ tôn trọng quyết định của em. Dù thế nào anh vẫn xin lỗi vì đã làm em buồn ❤️";
+    }
+}
+
+noButton.addEventListener("mouseover", function() {
+    if (count < 6) {
+        count++;
+        const x = Math.random() * 150 - 75;
+        const y = Math.random() * 100 - 50;
+
+        noButton.style.transform =
+            `translate(${x}px, ${y}px)`;
+
+        document.getElementById("troll").innerText =
+            trollMessages[(count - 1) % trollMessages.length];
+    }
+});
+
+function accept() {
+    document.getElementById("card").innerHTML = `
+        <div class="heart">💗</div>
+        <h1>ANH YÊU EM!!!</h1>
+        <div class="message">
+            Cảm ơn em vì đã cho anh cơ hội! 🥹<br><br>
+            Anh không hứa sẽ trở thành người hoàn hảo,
+            nhưng anh sẽ cố gắng trở thành người tốt hơn,
+            biết lắng nghe và trân trọng em nhiều hơn.<br><br>
+            <b>Mình cùng bắt đầu lại nhé! ❤️</b>
+            <br><br>
+            I LOVE YOU FOREVER 💍
+        </div>
+    `;
+    
+    document.body.style.background =
+        "linear-gradient(135deg,#ff6b9d,#ffc3d5,#fff0f5)";
+}
+
+// Trái tim bay
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = ["❤️","💕","💗","💖","💘"][
+        Math.floor(Math.random() * 5)
+    ];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
